@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Skill(example-skills:frontend-design)",
+      "Bash(gh auth:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo create:*)",
+      "Bash(gh api:*)",
+      "WebSearch",
+      "WebFetch(domain:www.revenuecat.com)",
+      "WebFetch(domain:docs.buildnatively.com)"
+    ]
+  }
+}
