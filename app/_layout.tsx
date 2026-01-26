@@ -200,10 +200,12 @@ export default function RootLayout() {
   useEffect(() => {
     const init = async () => {
       try {
+        // Temporarily skip RevenueCat initialization for debugging
+        console.log('[RootLayout] Skipping RevenueCat initialization for debugging');
         // Only initialize on native platforms
-        if (Platform.OS !== 'web') {
-          await initializeRevenueCat();
-        }
+        // if (Platform.OS !== 'web') {
+        //   await initializeRevenueCat();
+        // }
       } catch (error) {
         console.error('[RootLayout] RevenueCat initialization failed:', error);
       } finally {
