@@ -11,7 +11,9 @@
       "Bash(gh api:*)",
       "WebSearch",
       "WebFetch(domain:www.revenuecat.com)",
-      "WebFetch(domain:docs.buildnatively.com)"
+      "WebFetch(domain:docs.buildnatively.com)",
+      "Bash(npm uninstall:*)",
+      "Bash(git checkout:*)"
     ]
   }
 }

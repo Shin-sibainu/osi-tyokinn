@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { View, ActivityIndicator, StyleSheet, Platform } from 'react-native';
+import { View, ActivityIndicator, StyleSheet, Platform, Text } from 'react-native';
 import { DarkTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack, router, useSegments, useRootNavigationState } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import 'react-native-reanimated';
+// import 'react-native-reanimated';
 
 import { Colors } from '@/constants/theme';
 import { ThemeProvider as AppThemeProvider } from '@/contexts/theme-context';
@@ -194,50 +194,11 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
-  const [isRevenueCatReady, setIsRevenueCatReady] = useState(false);
-
-  // Initialize RevenueCat on app start
-  useEffect(() => {
-    const init = async () => {
-      try {
-        // Only initialize on native platforms
-        if (Platform.OS !== 'web') {
-          await initializeRevenueCat();
-        }
-      } catch (error) {
-        console.error('[RootLayout] RevenueCat initialization failed:', error);
-      } finally {
-        setIsRevenueCatReady(true);
-      }
-    };
-
-    init();
-  }, []);
-
-  // Wait for RevenueCat to initialize on native platforms
-  if (!isRevenueCatReady && Platform.OS !== 'web') {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={Colors.dark.primary} />
-      </View>
-    );
-  }
-
+  // 最小構成テスト - 単純なテキストだけ表示
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <AuthProvider>
-        <OnboardingProvider>
-          <SelectedOshiProvider>
-            <AppThemeProvider>
-              <ThemeProvider value={customTheme}>
-                <RootLayoutNav />
-                <StatusBar style="light" />
-              </ThemeProvider>
-            </AppThemeProvider>
-          </SelectedOshiProvider>
-        </OnboardingProvider>
-      </AuthProvider>
-    </GestureHandlerRootView>
+    <View style={styles.loadingContainer}>
+      <Text style={{ color: '#FFFFFF', fontSize: 24 }}>アプリ起動テスト</Text>
+    </View>
   );
 }
 
