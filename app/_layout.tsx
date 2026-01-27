@@ -247,6 +247,20 @@ export default function RootLayout() {
     );
   }
 
+  // デバッグ: Provider を外してテスト
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={customTheme}>
+        <View style={styles.loadingContainer}>
+          <Text style={{ color: '#FFFFFF', fontSize: 20 }}>Provider なしテスト</Text>
+          <Text style={{ color: '#AAAAAA', fontSize: 14, marginTop: 10 }}>GestureHandler + ThemeProvider のみ</Text>
+        </View>
+        <StatusBar style="light" />
+      </ThemeProvider>
+    </GestureHandlerRootView>
+  );
+
+  /* 元のコード - 後で戻す
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AuthProvider>
@@ -263,6 +277,7 @@ export default function RootLayout() {
       </AuthProvider>
     </GestureHandlerRootView>
   );
+  */
 }
 
 const styles = StyleSheet.create({
