@@ -123,16 +123,16 @@ export default function ShareScreen() {
 
   const { isPro } = useIsPro();
   const { stats, refetch: refetchStats } = useSavingsStats();
-  const { selectedOshi, oshis, refetchOshis } = useSelectedOshiContext();
-  const { goals } = useActiveGoals(selectedOshi?.id);
+  const { selectedOshi, oshis, refetchOshis, selectedGoalId } = useSelectedOshiContext();
+  const { goals, refetch: refetchGoals } = useActiveGoals(selectedOshi?.id);
 
   const [isReady, setIsReady] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await Promise.all([refetchStats(), refetchOshis()]);
+    await Promise.all([refetchStats(), refetchOshis(), refetchGoals()]);
     setRefreshing(false);
-  }, [refetchStats, refetchOshis]);
+  }, [refetchStats, refetchOshis, refetchGoals]);
 
   // 画面がフォーカスされたときにデータを再取得
   useFocusEffect(
@@ -144,12 +144,18 @@ export default function ShareScreen() {
 
       refetchStats();
       refetchOshis();
+      refetchGoals();
 
       return () => {
         clearTimeout(timer);
       };
-    }, [refetchStats, refetchOshis])
+    }, [refetchStats, refetchOshis, refetchGoals])
   );
+
+  // 選択中の推しまたは目標が変わったときに目標を再取得
+  useEffect(() => {
+    refetchGoals();
+  }, [selectedOshi?.id, selectedGoalId]);
 
   // メインの推し（選択中の推し）
   const mainOshi = selectedOshi;
@@ -161,8 +167,10 @@ export default function ShareScreen() {
     (today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)
   );
 
-  // メインの目標
-  const mainGoal = goals.length > 0 ? goals[0] : null;
+  // メインの目標（選択中の目標、なければ最初の目標）
+  const mainGoal = goals.length > 0
+    ? (selectedGoalId ? goals.find(g => g.id === selectedGoalId) : null) || goals[0]
+    : null;
   const goalProgress = mainGoal
     ? Math.round((mainGoal.current_amount / mainGoal.target_amount) * 100)
     : 0;

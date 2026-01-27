@@ -13,7 +13,8 @@
       "WebFetch(domain:www.revenuecat.com)",
       "WebFetch(domain:docs.buildnatively.com)",
       "Bash(npm uninstall:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(npm install:*)"
     ]
   }
 }

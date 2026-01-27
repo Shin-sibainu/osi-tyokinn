@@ -28,6 +28,12 @@
     }
   },
   "submit": {
+    "testflight": {
+      "ios": {
+        "appleId": "shincode0712@icloud.com",
+        "appleTeamId": "F8J8DFW6VX"
+      }
+    },
     "production": {
       "ios": {
         "appleId": "shincode0712@icloud.com",

@@ -194,11 +194,50 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
-  // 最小構成テスト - 単純なテキストだけ表示
+  const [isRevenueCatReady, setIsRevenueCatReady] = useState(false);
+
+  // Initialize RevenueCat on app start
+  useEffect(() => {
+    const init = async () => {
+      try {
+        // Only initialize on native platforms
+        if (Platform.OS !== 'web') {
+          await initializeRevenueCat();
+        }
+      } catch (error) {
+        console.error('[RootLayout] RevenueCat initialization failed:', error);
+      } finally {
+        setIsRevenueCatReady(true);
+      }
+    };
+
+    init();
+  }, []);
+
+  // Wait for RevenueCat to initialize on native platforms
+  if (!isRevenueCatReady && Platform.OS !== 'web') {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={Colors.dark.primary} />
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.loadingContainer}>
-      <Text style={{ color: '#FFFFFF', fontSize: 24 }}>アプリ起動テスト</Text>
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AuthProvider>
+        <OnboardingProvider>
+          <SelectedOshiProvider>
+            <AppThemeProvider>
+              <ThemeProvider value={customTheme}>
+                <RootLayoutNav />
+                <StatusBar style="light" />
+              </ThemeProvider>
+            </AppThemeProvider>
+          </SelectedOshiProvider>
+        </OnboardingProvider>
+      </AuthProvider>
+    </GestureHandlerRootView>
   );
 }
 
