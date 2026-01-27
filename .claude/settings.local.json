@@ -16,7 +16,9 @@
       "Bash(git checkout:*)",
       "Bash(npm install:*)",
       "Bash(eas build:list:*)",
-      "Bash(eas build:*)"
+      "Bash(eas build:*)",
+      "Bash(eas secret:create:*)",
+      "Bash(eas secret:list:*)"
     ]
   }
 }

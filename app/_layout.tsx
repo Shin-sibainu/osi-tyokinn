@@ -13,10 +13,9 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { SelectedOshiProvider } from '@/contexts/selected-oshi-context';
 import { initializeRevenueCat } from '@/lib/revenue-cat';
 
-// デバッグ用: 最小構成テスト
+// デバッグ用フラグ（本番では false）
 const MINIMAL_TEST = false;
-// デバッグ用: RevenueCat を無効化
-const SKIP_REVENUECAT = true;
+const SKIP_REVENUECAT = false;
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -247,20 +246,6 @@ export default function RootLayout() {
     );
   }
 
-  // デバッグ: Provider を外してテスト
-  return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <ThemeProvider value={customTheme}>
-        <View style={styles.loadingContainer}>
-          <Text style={{ color: '#FFFFFF', fontSize: 20 }}>Provider なしテスト</Text>
-          <Text style={{ color: '#AAAAAA', fontSize: 14, marginTop: 10 }}>GestureHandler + ThemeProvider のみ</Text>
-        </View>
-        <StatusBar style="light" />
-      </ThemeProvider>
-    </GestureHandlerRootView>
-  );
-
-  /* 元のコード - 後で戻す
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AuthProvider>
@@ -277,7 +262,6 @@ export default function RootLayout() {
       </AuthProvider>
     </GestureHandlerRootView>
   );
-  */
 }
 
 const styles = StyleSheet.create({
