@@ -4,7 +4,7 @@ import { DarkTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack, router, useSegments, useRootNavigationState } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-// import 'react-native-reanimated';
+import 'react-native-reanimated';
 
 import { Colors } from '@/constants/theme';
 import { ThemeProvider as AppThemeProvider } from '@/contexts/theme-context';
