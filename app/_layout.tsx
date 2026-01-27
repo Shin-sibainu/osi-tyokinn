@@ -13,6 +13,9 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { SelectedOshiProvider } from '@/contexts/selected-oshi-context';
 import { initializeRevenueCat } from '@/lib/revenue-cat';
 
+// デバッグ用: 最小構成テスト
+const MINIMAL_TEST = true;
+
 export const unstable_settings = {
   anchor: '(tabs)',
 };
@@ -195,6 +198,20 @@ function RootLayoutNav() {
 
 export default function RootLayout() {
   const [isRevenueCatReady, setIsRevenueCatReady] = useState(false);
+
+  // デバッグ: 最小構成テスト
+  if (MINIMAL_TEST) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text style={{ color: '#FFFFFF', fontSize: 24, marginBottom: 10 }}>
+          TestFlight テスト
+        </Text>
+        <Text style={{ color: '#AAAAAA', fontSize: 14 }}>
+          アプリが起動しました
+        </Text>
+      </View>
+    );
+  }
 
   // Initialize RevenueCat on app start
   useEffect(() => {
