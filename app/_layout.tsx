@@ -14,7 +14,9 @@ import { SelectedOshiProvider } from '@/contexts/selected-oshi-context';
 import { initializeRevenueCat } from '@/lib/revenue-cat';
 
 // デバッグ用: 最小構成テスト
-const MINIMAL_TEST = true;
+const MINIMAL_TEST = false;
+// デバッグ用: RevenueCat を無効化
+const SKIP_REVENUECAT = true;
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -217,6 +219,11 @@ export default function RootLayout() {
   useEffect(() => {
     const init = async () => {
       try {
+        // デバッグ: RevenueCat をスキップ
+        if (SKIP_REVENUECAT) {
+          setIsRevenueCatReady(true);
+          return;
+        }
         // Only initialize on native platforms
         if (Platform.OS !== 'web') {
           await initializeRevenueCat();
