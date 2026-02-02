@@ -2,7 +2,7 @@
   "expo": {
     "name": "osi-tyokinn",
     "slug": "osi-tyokinn",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./推し貯金.png",
     "scheme": "osityokinn",

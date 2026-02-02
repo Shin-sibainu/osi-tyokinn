@@ -18,7 +18,8 @@
       "Bash(eas build:list:*)",
       "Bash(eas build:*)",
       "Bash(eas secret:create:*)",
-      "Bash(eas secret:list:*)"
+      "Bash(eas secret:list:*)",
+      "WebFetch(domain:docs.expo.dev)"
     ]
   }
 }
